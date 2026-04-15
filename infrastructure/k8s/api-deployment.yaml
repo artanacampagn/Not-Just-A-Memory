@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: njam-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: njam-api
+  template:
+    metadata:
+      labels:
+        app: njam-api
+    spec:
+      containers:
+        - name: api
+          image: njam/api:${GIT_SHA}
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000

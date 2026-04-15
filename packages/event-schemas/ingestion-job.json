@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "IngestionJobEvent",
+  "type": "object",
+  "required": ["jobId", "personaId", "s3Uri", "mimeType"],
+  "properties": {
+    "jobId": { "type": "string" },
+    "personaId": { "type": "string" },
+    "s3Uri": { "type": "string" },
+    "mimeType": { "type": "string" }
+  }
+}
